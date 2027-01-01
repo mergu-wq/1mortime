@@ -1,5 +1,6 @@
 /** CİMBOMLU DÖV: tokat, yumruk, tekme; savrulma, ses, yazı, yıldız, sayaç ve sinir barı. Deri, vuruş anında `bas` / `surukle` / `birak` iletileriyle oynatılır. Kan ve yara yok. */
 import type { Girdi } from './ileti.ts';
+import { Eller } from './eller.ts';
 
 const VURUS = {
   tokat: { ad: 'Tokat', im: '🖐️', guc: 6, ses: 1900, boy: 0.09, yazi: ['ŞLAK!', 'ŞAK!', 'PAT!'], it: 0.28, don: 3 },
@@ -19,8 +20,8 @@ const BICEM = `
 #dov button { pointer-events: auto; font: 700 12px/1.2 system-ui, sans-serif; color: #fff; background: #17171acc; border: 2px solid #ffffff33; border-radius: 12px; min-width: 68px; padding: 8px; cursor: pointer; }
 #dov button b { display: block; font-size: 26px; }
 #dov button[aria-pressed=true] { border-color: #fdb912; background: #a90432cc; }
-#dov .el, #dov .yazi, #dov .yildiz { position: absolute; translate: -50% -50%; }
-#dov .el { font-size: 96px; } #dov .yazi { font-size: 46px; font-weight: 900; color: #fdb912; -webkit-text-stroke: 2px #a90432; } #dov .yildiz { font-size: 30px; }
+#dov .yazi, #dov .yildiz { position: absolute; translate: -50% -50%; }
+#dov .yazi { font-size: 46px; font-weight: 900; color: #fdb912; -webkit-text-stroke: 2px #a90432; } #dov .yildiz { font-size: 30px; }
 #dov .pes { position: absolute; left: 50%; top: 40%; translate: -50% -50%; text-align: center; font-size: 56px; font-weight: 900; color: #fdb912; text-shadow: 3px 3px 0 #a90432; }
 #dov [hidden] { display: none; }
 @media (max-width: 699px) { #dov .dugmeler { left: 50%; top: 96px; transform: translateX(-50%); flex-direction: row; } }
@@ -31,6 +32,7 @@ export class Oyun {
   private sayi = 0; private sinir = 0; private kombo = 0; private sonAn = 0; private sesli = true;
   private bekleyen: { x: number; y: number; tur: Tur; sure: number } | null = null;
   private ac: AudioContext | null = null;
+  private readonly eller = new Eller();
   private readonly kok = document.createElement('div');
 
   constructor(private readonly tuval: HTMLCanvasElement, private readonly yolla: (g: Girdi) => void, private readonly hazir: () => boolean) {
@@ -51,7 +53,7 @@ export class Oyun {
     addEventListener('pointerdown', (e) => {
       if (e.target !== tuval || e.button !== 0 || !this.secili) return;
       e.stopImmediatePropagation(); e.preventDefault();
-      if (!this.hazir() || this.bekleyen || this.sinir >= 100) return;
+      if (!this.hazir() || !this.eller.hazir || this.bekleyen || this.sinir >= 100) return;
       const x = (2 * e.clientX) / innerWidth - 1, y = 1 - (2 * e.clientY) / innerHeight;
       // Sahne yüze değdiğini `tuttu` ile bildirir; bildirmezse boşa gitmiştir.
       this.bekleyen = { x: e.clientX, y: e.clientY, tur: this.secili, sure: window.setTimeout(() => { this.bekleyen = null; this.yolla({ tur: 'birak', no: 0, iptal: true }); }, 500) };
@@ -64,6 +66,11 @@ export class Oyun {
     const b = this.bekleyen; if (!el || !b) return;
     clearTimeout(b.sure);
     const v = VURUS[b.tur], yon = b.x < innerWidth / 2 ? 1 : -1;
+    this.eller.vur(b.tur, b.x, b.y, yon);
+    setTimeout(() => this.degdi(b, v, yon), 165);
+  }
+
+  private degdi(b: { x: number; y: number; tur: Tur }, v: (typeof VURUS)[Tur], yon: number): void {
     // Deri: birkaç karede itilip bırakılır, yaylanarak geri döner.
     for (let i = 0; i < 4; i++) setTimeout(() => this.yolla({ tur: 'surukle', no: 0, dx: (yon * v.it) / 4, dy: (b.tur === 'tekme' ? v.it : -v.it / 3) / 4 }), i * 20);
     setTimeout(() => { this.yolla({ tur: 'birak', no: 0, iptal: true }); this.bekleyen = null; }, 110);
@@ -91,7 +98,6 @@ export class Oyun {
 
   private efekt(x: number, y: number, tur: Tur, yon: number): void {
     const v = VURUS[tur];
-    this.parca('el', v.im, x, y, [{ transform: `translate(${-yon * 140}px, ${tur === 'tekme' ? 160 : 20}px) scale(1.5)` }, { transform: 'none', offset: 0.3 }, { opacity: 0, transform: `translate(${yon * 30}px, 0)` }], 300);
     this.parca('yazi', v.yazi[Math.floor(Math.random() * v.yazi.length)], x - yon * 60, y - 90, [{ transform: 'scale(.3)' }, { transform: 'scale(1.15) rotate(-8deg)', offset: 0.25 }, { opacity: 0, transform: 'translateY(-50px) rotate(-8deg)' }], 700);
     for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; this.parca('yildiz', '⭐', x, y, [{ transform: 'scale(.4)' }, { opacity: 0, transform: `translate(${Math.cos(a) * 110}px, ${Math.sin(a) * 90}px) rotate(200deg)` }], 650); }
   }
