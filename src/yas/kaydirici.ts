@@ -4,7 +4,7 @@
  * Anahtar yaşlarda belli belirsiz çentik: bırakınca 1 yıldan yakınsa oraya oturur. Uçta sertleşir. Tek parmak: ikincisi sayılmaz.
  */
 import './kaydirici.css';
-import { ADAM_YAS, ANAHTAR, EN_AZ, EN_COK, icYas } from './yas.ts';
+import { ADAM_YAS, ANAHTAR, KAY_EN_AZ as EN_AZ, KAY_EN_COK as EN_COK, icYas } from './yas.ts';
 
 const YAY = 26, BOY = EN_COK - EN_AZ, kis = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));
 export class Kaydirici {
@@ -12,7 +12,7 @@ export class Kaydirici {
   /** `degisti`: gösterilen yaşın iç karşılığı (`icYas`, kesirli), her değişimde. */
   constructor(ana: HTMLElement, sozler: { ad: string; deger(yas: number): string }, private readonly degisti: (yas: number) => void, ilk: number = ADAM_YAS) {
     this.yas = this.gor = kis(ilk, EN_AZ, EN_COK); const e = this.e = document.createElement('div'); e.id = 'yas'; for (const [k, v] of Object.entries({ role: 'slider', tabindex: '-1', 'aria-label': sozler.ad, 'aria-valuemin': String(EN_AZ), 'aria-valuemax': String(EN_COK), 'aria-orientation': 'horizontal' })) e.setAttribute(k, v);
-    e.innerHTML = `<span class="yol"></span><span class="dolan"></span>${ANAHTAR.map((y) => `<span class="cent" style="left:${(100 * (y - EN_AZ)) / BOY}%"></span>`).join('')}<span class="topuz"><i></i><b aria-hidden="true"></b></span>`; this.ad = sozler.ad; this.dolan = e.querySelector('.dolan')!; this.topuz = e.querySelector('.topuz')!; this.sayi = e.querySelector('b')!; this.soz = sozler.deger; e.style.setProperty('--yer', `${(100 * (this.yas - EN_AZ)) / BOY}%`); ana.append(e);
+    e.innerHTML = `<span class="yol"></span><span class="dolan"></span>${ANAHTAR.filter((y) => y >= EN_AZ && y <= EN_COK).map((y) => `<span class="cent" style="left:${(100 * (y - EN_AZ)) / BOY}%"></span>`).join('')}<span class="topuz"><i></i><b aria-hidden="true"></b></span>`; this.ad = sozler.ad; this.dolan = e.querySelector('.dolan')!; this.topuz = e.querySelector('.topuz')!; this.sayi = e.querySelector('b')!; this.soz = sozler.deger; e.style.setProperty('--yer', `${(100 * (this.yas - EN_AZ)) / BOY}%`); ana.append(e);
     new ResizeObserver(() => { this.en = e.clientWidth || 1; this.ciz(); }).observe(e);
     e.addEventListener('pointerdown', (o) => { if (o.button || this.tutan !== null) return; o.preventDefault(); if (!this.hazir) return; if (this.yuk !== null) this.oturt(); this.vardi(); this.yay = YAY; e.focus({ preventScroll: true }); this.tutan = o.pointerId; e.setPointerCapture(o.pointerId); e.classList.add('tut'); const x = this.yer(o), t = ((this.gor - EN_AZ) / BOY) * this.en; this.kay = Math.abs(x - t) < 16 ? x - t : 0; this.surukle(x, this.kay !== 0 || Math.abs(x - t) < 1); });
     e.addEventListener('pointermove', (o) => { if (o.pointerId !== this.tutan) return; if (o.pointerType !== 'touch' && !o.buttons) birak(o); /* düğme pencerenin dışında bırakıldı */ else this.surukle(this.yer(o), Math.abs(this.yas - this.gor) < 1.5); });

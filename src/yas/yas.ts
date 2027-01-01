@@ -3,6 +3,7 @@
  * Her şey ağırlıklarla doğrusaldır: biçim = 58 + Σ w · fark (`bicim.ts`), sayı = Σ w · anahtar değer. 58'de tam [0, 0, 1, 0]: hiçbir şey değişmez.
  */
 export const ANAHTAR = [8, 24, 58, 90] as const, EN_AZ = 8, EN_COK = 90, ADAM_YAS = 58;
+/** Kullanıcının seçebildiği yaş aralığı (kaydırıcı ve `?yas=`). */ export const KAY_EN_AZ = 18, KAY_EN_COK = 60;
 /** Farkı olan yaşların ağırlıktaki sırası: 8, 24, 90. */ export const SIRA = [0, 1, 3] as const;
 /** [w08, w24, w58, w90]; toplam 1. */ export type Agirlik = [number, number, number, number];
 /** 0 → 1, uçlarda eğimi 0 (C1), ortada düz: anahtar yaşta takılmaz, yalnız hafifçe tutar. `a`: uçtaki yumuşak pay. */
