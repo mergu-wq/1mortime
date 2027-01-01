@@ -1,0 +1,25 @@
+{
+  "name": "nobody",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A man who does not exist, drawn live in the browser by WebGPU. Pull his cheek, splash him, make it snow, or drag him from 8 to 90.",
+  "license": "MIT",
+  "author": "Ediz Ege Mercan",
+  "homepage": "https://lab.edizegemercan.com/posts/nobody/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EddizEge/nobody.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "count": "node tools/count-lines.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.3.7"
+  }
+}
