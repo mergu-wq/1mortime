@@ -77,6 +77,8 @@ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVE
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## Cimbomlu Döv 3D modelleri (public/dov)
-- el.glb: `generic-hand`, @webxr-input-profiles/assets 1.0.20, MIT (Copyright Amazon).
-- ayakkabi.gltf ve dokuları: "Materials Variants Shoe", Khronos glTF Sample Assets, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Dokular küçültüldü, çeşitler kaldırıldı.
+## Cimbomlu Döv uzuv kareleri (public/dov)
+`araclar/uzuv_ciz.py` ile Blender'da çizildi. Kaynaklar:
+- Gövde, iskelet, ağırlıklar, biçim hedefleri: MakeHuman (github.com/makehumancommunity/makehuman), varlıklar CC0.
+- Deri dokusu `skin_young_caucasian_male.jpg`: MakeHuman CC0 derisi, github.com/ffunch/vrm-avatar-maker deposundan.
+- Ayakkabı (araclar/ayakkabi): "Materials Variants Shoe", Khronos glTF Sample Assets, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Dokular küçültüldü, çeşitler kaldırıldı.
