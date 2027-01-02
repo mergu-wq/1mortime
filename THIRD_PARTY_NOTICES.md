@@ -82,3 +82,4 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 - Gövde, iskelet, ağırlıklar, biçim hedefleri: MakeHuman (github.com/makehumancommunity/makehuman), varlıklar CC0.
 - Deri dokusu `skin_young_caucasian_male.jpg`: MakeHuman CC0 derisi, github.com/ffunch/vrm-avatar-maker deposundan.
 - Ayakkabı (araclar/ayakkabi): "Materials Variants Shoe", Khronos glTF Sample Assets, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Dokular küçültüldü, çeşitler kaldırıldı.
+- Yumruklar (`yumruk_sol.webp`, `yumruk_sag.webp`): depo sahibinin verdiği, Gemini ile üretilmiş görselden kesildi; ön kol uçları sayısal olarak uzatıldı.

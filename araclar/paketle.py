@@ -13,7 +13,7 @@ def bulanik(im, dx, dy, n=24):
     return Image.fromarray((t / n + 0.5).astype(np.uint8), 'RGBa').convert('RGBA')
 kaynak, hedef = sys.argv[1:3]
 bilgi = {'pikselMetre': 2456 / 1.7, 'kare': {}}
-for ad in ['tokat', 'yumruk', 'tekme']:
+for ad in ['tokat', 'tekme']  # yumruk fotoğraftan: public/dov/yumruk_*.webp:
     liste = []
     for i in range(6):
         im = Image.open(f'{kaynak}/{ad}{i}.png').convert('RGBA'); m = im.width / 2

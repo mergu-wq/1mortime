@@ -28,11 +28,12 @@ const BICEM = `
 `;
 
 export class Oyun {
-  private secili: Tur | null = 'tokat';
+  private secili: Tur | null = 'yumruk';
   private sayi = 0; private sinir = 0; private kombo = 0; private sonAn = 0; private sesli = true;
   private bekleyen: { x: number; y: number; tur: Tur; sure: number } | null = null;
   private ac: AudioContext | null = null;
   private readonly eller = new Eller();
+
   private readonly kok = document.createElement('div');
 
   constructor(private readonly tuval: HTMLCanvasElement, private readonly yolla: (g: Girdi) => void, private readonly hazir: () => boolean) {
@@ -82,6 +83,7 @@ export class Oyun {
   }
 
   private ciz(): void {
+    this.eller.bekle(this.secili === 'yumruk', this.hazir);
     this.kok.querySelectorAll<HTMLButtonElement>('button[data-tur]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.tur || null) === this.secili)));
     this.kok.querySelector<HTMLElement>('.bar i')!.style.width = `${this.sinir}%`;
     this.kok.querySelector('.say')!.textContent = `Vuruş: ${this.sayi}${this.kombo > 1 ? `  •  Kombo x${this.kombo}` : ''}`;
